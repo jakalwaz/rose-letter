@@ -1,0 +1,1 @@
+{ "name": "rose-letter", "private": true, "type": "module", "scripts": { "test": "node --test" } }

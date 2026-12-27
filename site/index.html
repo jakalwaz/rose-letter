@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1211">
+<title>A letter for you</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/reenie-beanie-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="envelope.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-step="wait">
+<h1 class="unseen">A letter for you</h1>
+<canvas id="rose" role="img" aria-label="A red rose with words printed on its petals"></canvas>
+<ul id="petals" class="unseen" aria-label="On the petals" hidden></ul>
+
+<svg class="unseen" aria-hidden="true"><defs>
+  <clipPath id="cut-flap" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.03C.98 .1 .64 .8 .57 .93Q.5 1.05 .43 .93C.36 .8 .02 .1 0 .03Z"/></clipPath>
+  <clipPath id="cut-flap-in" clipPathUnits="objectBoundingBox"><path d="M.035 0H.965C.94 .1 .63 .74 .56 .87Q.5 .98 .44 .87C.37 .74 .06 .1 .035 0Z"/></clipPath>
+  <clipPath id="cut-side" clipPathUnits="objectBoundingBox"><path d="M0 0C.06 .02 .8 .42 .95 .5Q1.03 .55 .95 .6C.8 .68 .06 .98 0 1Z"/></clipPath>
+  <clipPath id="cut-side-r" clipPathUnits="objectBoundingBox"><path d="M1 0C.94 .02 .2 .42 .05 .5Q-.03 .55 .05 .6C.2 .68 .94 .98 1 1Z"/></clipPath>
+  <clipPath id="cut-low" clipPathUnits="objectBoundingBox"><path d="M0 1V.97C.05 .92 .37 .2 .44 .07Q.5 -.05 .56 .07C.63 .2 .95 .92 1 .97V1Z"/></clipPath>
+  <clipPath id="crack-l"><path d="M-20-20H52L46 12 55 26 45 41 54 55 47 70 52 120H-20Z"/></clipPath>
+  <clipPath id="crack-r"><path d="M120-20H52L46 12 55 26 45 41 54 55 47 70 52 120H120Z"/></clipPath>
+  <filter id="melt" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".9" specularExponent="38" lighting-color="#ffd9cf" result="s"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting><feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.05" k2=".05" result="l"/><feComposite in="l" in2="s" operator="arithmetic" k2="1" k3=".55"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <g id="wax">
+    <path filter="url(#melt)" fill="#8f0c20" d="M50 95C39 89 31 82 22 73 9 61 1 48 3 31 5 14 17 3 32 4c8 0 14 4 18 10C55 6 62 2 71 3c15 1 26 12 26 28 1 17-7 30-19 42-9 9-17 17-28 22Z"/>
+    <path fill="none" stroke="#6d0717" stroke-opacity=".5" stroke-width="1.6" d="M50 85C24 65 12 50 13 33 14 21 22 13 32 14c9 0 15 6 18 14 3-9 10-14 19-14 11 0 18 8 18 19 0 17-12 32-37 52Z"/>
+    <g filter="url(#melt)" fill="none" stroke="#9c1026" stroke-width="3.6" stroke-linecap="round"><path d="M50 43c3-4 8 0 5 5-5 6-14 1-12-7 2-9 14-11 19-3 6 11-5 21-16 17-13-4-14-22-2-28 13-6 27 5 25 19"/><path d="M31 44c-3 9 3 20 14 22 12 2 21-4 24-12M38 27c6-7 18-8 25-1"/></g>
+  </g>
+</defs></svg>
+
+<div id="post">
+  <div class="envelope">
+    <div class="back"></div>
+    <button id="letter" type="button" disabled><span id="words"></span><span id="sign"></span></button>
+    <div class="front"><div class="lift"><i class="side left"></i></div><div class="lift"><i class="side right"></i></div><div class="lift"><i class="low"></i></div><span id="to"></span></div>
+    <div class="flap"><i class="out"></i><i class="in"></i></div>
+    <button id="seal" type="button" aria-label="Break the seal and open the letter"><svg viewBox="0 0 100 98" aria-hidden="true"><g class="half l"><g clip-path="url(#crack-l)"><use href="#wax"/></g></g><g class="half r"><g clip-path="url(#crack-r)"><use href="#wax"/></g></g></svg></button>
+  </div>
+</div>
+<p id="hint" role="status"></p>
+<button id="sound" type="button" aria-pressed="false">Sound off</button>
+
+<nav id="tools" aria-label="Rose"><button id="closer" type="button">Read the petals</button><button id="film" type="button">Save video</button><button id="save" type="button">Save picture</button><button id="write" type="button">Write yours</button></nav>
+
+<dialog id="cinema" aria-labelledby="cinema-title">
+  <h2 id="cinema-title">Save a video</h2>
+  <div id="screen"></div>
+  <p id="news" role="status"></p>
+  <progress id="reel" max="1" value="0" aria-label="Recording" hidden></progress>
+  <label id="tune" class="tick"><input id="with-sound" type="checkbox" checked>With soft music</label>
+  <div class="row"><button id="roll" type="button">Start recording</button><button id="share" type="button" hidden>Share</button><a id="keep" class="button" hidden>Save to this device</a><button id="cut" type="button" class="plain">Close</button></div>
+</dialog>
+
+<dialog id="maker" aria-labelledby="maker-title">
+  <form id="form">
+    <h2 id="maker-title">Write yours</h2>
+    <div class="two"><label>For<input name="to" maxlength="40" autocomplete="off"></label><label>From<input name="from" maxlength="40" autocomplete="off"></label></div>
+    <label>The letter<textarea name="letter" rows="4" maxlength="280"></textarea></label>
+    <label>Words on the petals, one line each<textarea name="lines" rows="6" placeholder="The way you laugh at your own jokes&#10;That night we missed the last bus"></textarea></label>
+    <p id="count"></p>
+    <p id="where"></p>
+    <div class="row"><button id="try" type="submit">See it as they will</button><button id="copy" type="button">Copy link</button><button id="shut" type="button" class="plain">Close</button></div>
+  </form>
+</dialog>
+</body>
+</html>

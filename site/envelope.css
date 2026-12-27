@@ -1,0 +1,50 @@
+/* The envelope, its seal and the letter inside. */
+:root { --w: min(440px, 84vw, 60vh); --page: calc(var(--w) * .9); --grain: url(paper.svg); }
+@media (max-height: 520px) { :root { --page: min(440px, 88vw); } }
+
+#post { position: fixed; inset: 0; display: grid; place-items: center; perspective: 1400px; pointer-events: none; transition: visibility 0s .9s; }
+#post::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60vmax 46vmax at 50% 52%, rgb(120 84 48 / .3), transparent 70%); transition: opacity 1s; }
+.envelope { position: relative; width: var(--w); aspect-ratio: 3 / 2; margin-top: 14vh; transform-style: preserve-3d; transition: opacity .7s, translate 1s cubic-bezier(.3, .7, .2, 1); filter: drop-shadow(0 26px 34px rgb(0 0 0 / .55)); }
+.envelope i { position: absolute; display: block; background: linear-gradient(var(--sheen, #0000, #0000)), var(--grain), var(--kraft); background-blend-mode: normal, multiply; }
+.back, .front, .flap, .lift { position: absolute; inset: 0; }
+.back { border-radius: 5px; background: linear-gradient(rgb(20 0 4 / .1), rgb(20 0 4 / .62) 60%), url(liner.svg) 50% 0 / 62px, #5d0c1b; box-shadow: 0 0 0 3px #cfbf9f inset; }
+.front { z-index: 2; }
+.lift { filter: drop-shadow(0 1px 1px rgb(70 45 15 / .55)) drop-shadow(0 3px 5px rgb(70 45 15 / .3)); }
+.side { top: 0; bottom: 0; width: 53%; clip-path: url(#cut-side); border-radius: 5px; }
+.left { left: 0; --sheen: 90deg, #0000 40%, rgb(80 50 15 / .2); }
+.right { right: 0; clip-path: url(#cut-side-r); --sheen: 270deg, rgb(80 50 15 / .1) 40%, rgb(80 50 15 / .26); }
+.low { inset: 40% 0 0; clip-path: url(#cut-low); border-radius: 0 0 5px 5px; --sheen: 0deg, rgb(80 50 15 / .24), rgb(255 250 235 / .3) 34%, #0000 80%; }
+#to { position: absolute; inset: auto 12px 6%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font: clamp(22px, calc(var(--w) * .085), 38px)/1.1 'Reenie Beanie', cursive; color: var(--ink); }
+
+.flap { height: 66%; transform-origin: top; transform-style: preserve-3d; z-index: 3; transition: transform .8s .95s cubic-bezier(.5, 0, .3, 1), z-index 0s 1.35s; filter: drop-shadow(0 2px 2px rgb(70 45 15 / .5)) drop-shadow(0 6px 9px rgb(60 35 10 / .32)); }
+.flap i { inset: 0; clip-path: url(#cut-flap); }
+.flap .out { --sheen: 180deg, rgb(80 50 15 / .2), #0000 14%, rgb(255 250 235 / .34) 82%, rgb(255 250 235 / .5); }
+.flap .in { opacity: 0; transition: opacity 0s 1.35s; --sheen: 0deg, #0000, rgb(80 50 15 / .16); }
+.flap .in::after { content: ''; position: absolute; inset: 0; clip-path: url(#cut-flap-in); background: linear-gradient(rgb(20 0 4 / .5), rgb(20 0 4 / .05) 40%), url(liner.svg) 50% 0 / 62px, #5d0c1b; }
+
+#seal { position: absolute; left: 50%; top: 61%; width: 27%; min-width: 62px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; background: none; z-index: 4; pointer-events: auto; transition: scale .35s; }
+#seal svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 3px 3px rgb(50 0 8 / .5)) drop-shadow(0 8px 10px rgb(50 0 8 / .28)); }
+#seal:hover { scale: 1.05; }
+.half { transform-box: fill-box; transform-origin: center; }
+
+.open-envelope .half.l { animation: fall-left 1.5s both; }
+.open-envelope .half.r { animation: fall-right 1.5s both; }
+/* A knock, the crack shows for a moment, then each half drops at its own pace. */
+@keyframes fall-left { 0% { transform: none; animation-timing-function: ease-out; } 8%, 26% { transform: translate(-3px, 1px) rotate(-3deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 90% { opacity: 1; } 100% { transform: translate(-80px, 460px) rotate(-118deg); opacity: 0; } }
+@keyframes fall-right { 0% { transform: none; animation-timing-function: ease-out; } 8%, 34% { transform: translate(3px, 0) rotate(4deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 92% { opacity: 1; } 100% { transform: translate(88px, 480px) rotate(146deg); opacity: 0; } }
+.open-envelope #seal { pointer-events: none; }
+.open-envelope .flap { transform: rotateX(180deg); z-index: 0; }
+.open-envelope .flap .in { opacity: 1; }
+
+#letter { position: absolute; left: 50%; bottom: 5%; width: var(--page); margin-left: calc(var(--page) / -2); min-height: 90%; max-height: calc(100dvh - 24px); overflow-y: auto; padding: 26px 24px 30px; border: 0; border-radius: 2px; background: linear-gradient(#0000 32.6%, rgb(90 60 20 / .13) 33.2%, rgb(255 255 255 / .5) 33.8%, #0000 38%, #0000 65.6%, rgb(90 60 20 / .11) 66.2%, rgb(255 255 255 / .5) 66.8%, #0000 71%), var(--grain), #fbf3e2; background-blend-mode: normal, multiply; color: var(--ink); text-align: left; pointer-events: auto; opacity: 0; transition: opacity .7s; }
+#letter:disabled { cursor: default; }
+[data-step=letter] #letter { opacity: 1; animation: slide 2s 1.7s cubic-bezier(.45, .1, .3, 1) both; }
+@keyframes slide { 0% { opacity: 0; translate: 0; z-index: 1; } 12% { opacity: 1; } 50% { translate: 0 -78%; z-index: 1; } 51% { z-index: 5; } 100% { opacity: 1; translate: 0 var(--rest, -34%); z-index: 5; box-shadow: 0 20px 50px rgb(0 0 0 / .5); } }
+#words { display: block; white-space: pre-line; overflow-wrap: anywhere; font: clamp(27px, calc(var(--w) * .09), 38px)/1.06 'Reenie Beanie', cursive; }
+.long #words { font-size: clamp(23px, calc(var(--w) * .066), 29px); line-height: 1.02; }
+#sign { display: block; margin-top: 12px; text-align: right; font: 34px/1 'Reenie Beanie', cursive; }
+
+[data-step=rose] .envelope, [data-step=open] .envelope { opacity: 0; translate: 0 12vh; }
+[data-step=rose] #letter, [data-step=open] #letter { opacity: 0; translate: 0 var(--rest, -34%); z-index: 5; pointer-events: none; }
+[data-step=rose] #post, [data-step=open] #post { visibility: hidden; }
+[data-step=rose] #post::before, [data-step=open] #post::before { opacity: 0; }
